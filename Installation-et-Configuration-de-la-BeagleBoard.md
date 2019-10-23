@@ -32,11 +32,13 @@ _Se référer au tutoriel imagé ici._
 Tout d'abord, récupérez l'interface sur laquelle la beagle est connectée et l'interface depuis laquelle vous récupérez internet.
 
 `ip a`
+
 Puis activer le partage de la façon suivante :
 
 `iptables --table nat --append POSTROUTING --out-interface interface_internet -j MASQUERADE`
 `iptables --append FORWARD --in-interface interface_beagle -j ACCEPT`
 `echo 1 > /proc/sys/net/ipv4/ip_forward`
+
 ### Configuration de la beagle
 La beagle peut se connecter à internet avec un peu de configuration supplémentaire (valable jusqu'au reboot) :
 
@@ -47,6 +49,7 @@ Pour la suite, il est préférable d'avoir les paquets les plus à jour possible
 
 `sudo apt-get update`
 `sudo apt-get upgrade`
+
 Il est aussi important de mettre à jour le bootloader uboot, pour ce faire on peut procéder aux commandes suivantes
 
 `# Mise à jour des scripts`
