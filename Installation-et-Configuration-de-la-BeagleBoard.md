@@ -1,4 +1,4 @@
-# Installation et configuration d'une nouvelle distribution
+## Installation et configuration d'une nouvelle distribution
 
 - Installer la [dernière distribution Debian](https://elinux.org/Beagleboard:BeagleBoneBlack_Debian#Debian_Buster_IOT_Snapshot). Vous pouvez également installer une autre distribution en version compatible armhf.
 
@@ -6,7 +6,7 @@
 
 - brancher la carte par USB à un PC. La carte démarre automatiquement. Attendre qu'elle soit reconnue comme périphérique (1min30 environ).
 
-## Se connecter à la carte
+### Se connecter à la carte
 
 La carte agit comme une clef USB et fournisseur réseau (on peut accéder à un disque avec des pages web d'aide et un réseau Ethernet est créé).
 
@@ -17,7 +17,7 @@ Il est alors possible d'interagir avec la beagle à l’adresse 192.168.7.2. Les
 nom d'utilisateur : debian (beagle ou ubuntu pour des images alternatives, se référer à la documentation)
 mot de passe : temppwd
 
-### Accèder à internet
+#### Accèder à internet
 
 _Pour un tutoriel complet et imagé sous Windows, voir ici_
 
@@ -25,10 +25,10 @@ _Pour un tutoriel sous Linux, voir ici_
 
 Il est tout d'abord nécessaire de partager la connexion via le cable USB, cela peut se faire relativement facilement sous windows ou linux.
 
-### Partage depuis windows
+#### Partage depuis windows
 _Se référer au tutoriel imagé ici._
 
-### Partage depuis linux
+#### Partage depuis linux
 Tout d'abord, récupérez l'interface sur laquelle la beagle est connectée et l'interface depuis laquelle vous récupérez internet.
 
 `ip a`
@@ -39,7 +39,7 @@ Puis activer le partage de la façon suivante :
 iptables --append FORWARD --in-interface interface_beagle -j ACCEPT
 echo 1 > /proc/sys/net/ipv4/ip_forward`
 
-### Configuration de la beagle
+#### Configuration de la beagle
 La beagle peut se connecter à internet avec un peu de configuration supplémentaire (valable jusqu'au reboot) :
 
 `sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
