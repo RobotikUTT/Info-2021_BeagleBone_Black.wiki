@@ -44,7 +44,8 @@ La beagle peut se connecter à internet avec un peu de configuration supplément
 
 `sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
 sudo route add default gw 192.168.7.1`
-### Mettre à jour la beagle
+
+#### Mettre à jour la beagle
 Pour la suite, il est préférable d'avoir les paquets les plus à jour possible, pour mettre à jour les paquets on peut simplement utiliser apt-get.
 
 `sudo apt-get update
