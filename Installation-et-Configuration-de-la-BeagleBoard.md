@@ -26,33 +26,33 @@ _Pour un tutoriel sous Linux, voir ici_
 Il est tout d'abord nécessaire de partager la connexion via le cable USB, cela peut se faire relativement facilement sous windows ou linux.
 
 ### Partage depuis windows
-Se référer au tutoriel imagé ici.
+_Se référer au tutoriel imagé ici._
 
 ### Partage depuis linux
 Tout d'abord, récupérez l'interface sur laquelle la beagle est connectée et l'interface depuis laquelle vous récupérez internet.
 
-ip a
+`ip a`
 Puis activer le partage de la façon suivante :
 
-iptables --table nat --append POSTROUTING --out-interface interface_internet -j MASQUERADE
-iptables --append FORWARD --in-interface interface_beagle -j ACCEPT
-echo 1 > /proc/sys/net/ipv4/ip_forward
-Configuration de la beagle
+`iptables --table nat --append POSTROUTING --out-interface interface_internet -j MASQUERADE`
+`iptables --append FORWARD --in-interface interface_beagle -j ACCEPT`
+`echo 1 > /proc/sys/net/ipv4/ip_forward`
+### Configuration de la beagle
 La beagle peut se connecter à internet avec un peu de configuration supplémentaire (valable jusqu'au reboot) :
 
-sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'
-sudo route add default gw 192.168.7.1
-Mettre à jour la beagle
+`sudo sh -c 'echo "nameserver 8.8.8.8" > /etc/resolv.conf'`
+`sudo route add default gw 192.168.7.1`
+### Mettre à jour la beagle
 Pour la suite, il est préférable d'avoir les paquets les plus à jour possible, pour mettre à jour les paquets on peut simplement utiliser apt-get.
 
-sudo apt-get update
-sudo apt-get upgrade
+`sudo apt-get update`
+`sudo apt-get upgrade`
 Il est aussi important de mettre à jour le bootloader uboot, pour ce faire on peut procéder aux commandes suivantes
 
-# Mise à jour des scripts
-cd /opt/scripts/tools/
-git pull
+`# Mise à jour des scripts`
+`cd /opt/scripts/tools/`
+`git pull`
 
-# Mise à jour du bootloader
-cd developers/
-sudo ./update_bootloader.sh
+`# Mise à jour du bootloader`
+`cd developers/`
+`sudo ./update_bootloader.sh`
