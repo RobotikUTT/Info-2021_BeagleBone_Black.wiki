@@ -60,3 +60,55 @@ Il est aussi important de mettre à jour le bootloader uboot, pour ce faire on p
 `# Mise à jour du bootloader`
 `cd developers/`
 `sudo ./update_bootloader.sh`
+
+###Configurer le bus CAN
+_Cette section s'appuie sur cet article._
+
+Avec les images Debian fournies sur le site officiel, les "devices tree overlays" qui permettent l'utilisation du bus CAN sont installés par défaut.
+
+Ici on utilisera le bus **can1** (pins 24 et 26) et une fréquence de 500kb/s, mais on peut également utiliser le **can0** (pins 19 et 20).
+
+**Attention** : ces commandes seront valides pour un `/boot/uEnv.txt` configuré correctement. La configuration par défaut est suffisante, mais il est possible qu'elle soit modifiée lors des mises à jour (il peut être demandé l'activation des robotic capes lors de la mise à jour avec `apt-get update`, qui remplace alors un configuration fonctionnelle par une incomplète), le backup se trouve généralement dans `/boot/uEnv.txt.backup`.
+
+### Mise en place temporaire (à faire à chaque boot)
+Pour configurer les pins, on utilisera tout simplement la commande `sudo config-pin p9.xx can` en remplacent xx par le numéro de pin.
+
+`sudo config-pin p9.24 can`
+`sudo config-pin p9.26 can`
+La prochaine étape consiste simplement à activer le bus can.
+
+`sudo ip link set can1 up type can bitrate 500000`
+`sudo ifconfig can1 up`
+
+### Mise en place permanente
+Pour éviter de configurer les pins à chaque fois, on peut simplement faire un service qui fait le travail à notre place.
+
+On va donc créer le fichier `/usr/bin/config_pins.sh` à cet effet.
+
+``#!/bin/bash``
+``config-pin p9.24 can``
+``config-pin p9.26 can``
+Puis le rendre exécutable : `sudo chmod a+x /usr/bin/config_pins.sh`.
+
+On écrit ensuite un service dans `/lib/systemd/system/config_pins.service`.
+
+[Unit]
+Description=Configure pins for CAN1
+After=generic-board-startup.service
+
+`[Service]`
+`Type=simple`
+`ExecStart=/usr/bin/config_pins.sh`
+
+`[Install]`
+`WantedBy=multi-user.target`
+Puis on active ce dernier.
+
+`sudo systemctl daemon-reload`
+``sudo systemctl enable config_pins.service``
+``sudo reboot``
+Pour ce qui est de la configuration du can1, il faut également ajouter dans /etc/network/interfaces la configuration suivante :
+
+`allow-hotplug can1  `
+`iface can1 can static  `
+`bitrate 500000`
