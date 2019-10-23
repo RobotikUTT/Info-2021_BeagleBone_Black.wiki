@@ -52,10 +52,10 @@ sudo apt-get upgrade`
 
 Il est aussi important de mettre à jour le bootloader uboot, pour ce faire on peut procéder aux commandes suivantes
 
-`# Mise à jour des scripts`
-`cd /opt/scripts/tools/`
-`git pull`
+`# Mise à jour des scripts
+cd /opt/scripts/tools/
+git pull`
 
-`# Mise à jour du bootloader`
-`cd developers/`
-`sudo ./update_bootloader.sh`
+`# Mise à jour du bootloader
+cd developers/
+sudo ./update_bootloader.sh`
