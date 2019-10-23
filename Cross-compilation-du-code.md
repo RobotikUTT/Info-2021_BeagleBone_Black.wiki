@@ -6,4 +6,5 @@ La BeagleBone Black utilise un processeur armV8 et fonctionne sous linux. Il nou
 
 Installez la la dernière version stable du compilateur sur votre PC.
 
-_Procédure si vous êtes sous [windows](http://jkuhlm.bplaced.net/hellobone/)_
+_Procédure si vous êtes sous [windows](http://jkuhlm.bplaced.net/hellobone/) (vous pouvez utilisez un autre IDE qu'Eclipse mais vous ne pourrez pas faire les steps 6 et 7)_.
+
