@@ -3,4 +3,7 @@ La BeagleBone Black étant une carte embarquée, elle dispose d'une puissance li
 ## Installation d'un cross-compilateur sur votre PC
 
 La BeagleBone Black utilise un processeur armV8 et fonctionne sous linux. Il nous faut donc trouver un compilateur dédié à cette architecture qui compile un code lut sous un linux. Nous avons choisit arm-linaro.
-Installez la [dernière version stable du compilateur](http://jkuhlm.bplaced.net/hellobone/)
+
+Installez la la dernière version stable du compilateur sur votre PC.
+
+_Procédure si vous êtes sous [windows](http://jkuhlm.bplaced.net/hellobone/)_
